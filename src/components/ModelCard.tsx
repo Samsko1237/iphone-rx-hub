@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { iPhoneModel } from "@/data/repairData";
+import { Wrench } from "lucide-react";
 
 interface ModelCardProps {
   model: iPhoneModel;
@@ -18,15 +19,15 @@ const ModelCard = ({ model, index, onClick }: ModelCardProps) => {
       transition={{ delay: index * 0.05, type: "spring", stiffness: 100 }}
       whileHover={{ scale: 1.03, y: -5 }}
       whileTap={{ scale: 0.98 }}
-      className="group relative w-full text-left p-5 rounded-2xl glass hover:box-glow transition-all duration-300 perspective-1000"
+      className="group relative w-full text-left p-4 sm:p-5 rounded-2xl glass hover:box-glow transition-all duration-300 perspective-1000"
     >
       <div className="preserve-3d">
         {/* Image */}
-        <div className="flex justify-center mb-4">
+        <div className="flex justify-center mb-3 sm:mb-4">
           <motion.img
             src={model.image}
             alt={model.name}
-            className="w-20 h-20 object-contain drop-shadow-lg"
+            className="w-16 h-16 sm:w-20 sm:h-20 object-contain drop-shadow-lg"
             whileHover={{ rotateY: 15, scale: 1.1 }}
             transition={{ type: "spring", stiffness: 200 }}
             onError={(e) => {
@@ -36,17 +37,20 @@ const ModelCard = ({ model, index, onClick }: ModelCardProps) => {
         </div>
 
         {/* Info */}
-        <h3 className="font-display font-semibold text-sm text-center mb-1 group-hover:text-primary transition-colors">
+        <h3 className="font-display font-semibold text-xs sm:text-sm text-center mb-1 group-hover:text-primary transition-colors leading-tight">
           {model.name}
         </h3>
-        <p className="text-xs text-muted-foreground text-center mb-2">{model.year}</p>
+        <p className="text-[10px] sm:text-xs text-muted-foreground text-center mb-2">{model.year}</p>
         <div className="flex items-center justify-center gap-1">
-          <span className="text-xs text-muted-foreground">dès</span>
-          <span className="text-sm font-display font-bold text-primary">{lowestPrice}€</span>
+          <span className="text-[10px] sm:text-xs text-muted-foreground">dès</span>
+          <span className="text-xs sm:text-sm font-display font-bold text-primary">{lowestPrice}€</span>
         </div>
-        <p className="text-[10px] text-muted-foreground text-center mt-1">
-          {model.repairs.length} réparations
-        </p>
+        <div className="flex items-center justify-center gap-1 mt-1 text-muted-foreground">
+          <Wrench className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
+          <p className="text-[9px] sm:text-[10px]">
+            {model.repairs.length} réparations
+          </p>
+        </div>
       </div>
 
       {/* Hover glow */}
