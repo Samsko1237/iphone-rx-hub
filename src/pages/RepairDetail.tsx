@@ -1,5 +1,6 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
+import { ArrowLeft, Calendar, DollarSign, ShieldCheck, Phone } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import RepairCard from "@/components/RepairCard";
@@ -39,11 +40,12 @@ const RepairDetail = () => {
           onClick={() => navigate("/reparations")}
           className="mb-8 flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors font-display"
         >
-          ← Retour aux modèles
+          <ArrowLeft className="w-4 h-4" />
+          Retour aux modèles
         </motion.button>
 
         {/* Model header */}
-        <div className="flex flex-col md:flex-row items-center gap-8 mb-12">
+        <div className="flex flex-col md:flex-row items-center gap-6 sm:gap-8 mb-12">
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -55,7 +57,7 @@ const RepairDetail = () => {
               transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
               className="preserve-3d"
             >
-              <div className="relative w-40 h-40 rounded-3xl glass p-6 box-glow">
+              <div className="relative w-32 h-32 sm:w-40 sm:h-40 rounded-3xl glass p-4 sm:p-6 box-glow">
                 <img
                   src={model.image}
                   alt={model.name}
@@ -75,21 +77,21 @@ const RepairDetail = () => {
             transition={{ delay: 0.2 }}
             className="text-center md:text-left"
           >
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold mb-2">
+            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-display font-bold mb-2">
               Réparation <span className="gradient-text">{model.name}</span>
             </h1>
-            <p className="text-muted-foreground mb-4">
+            <p className="text-sm text-muted-foreground mb-4">
               {model.repairs.length} réparations disponibles · Garantie incluse
             </p>
-            <div className="flex gap-3 justify-center md:justify-start">
-              <span className="px-3 py-1 rounded-lg text-xs font-display glass">
-                📅 {model.year}
+            <div className="flex gap-2 sm:gap-3 justify-center md:justify-start flex-wrap">
+              <span className="px-3 py-1 rounded-lg text-xs font-display glass flex items-center gap-1">
+                <Calendar className="w-3 h-3 text-primary" /> {model.year}
               </span>
-              <span className="px-3 py-1 rounded-lg text-xs font-display glass">
-                💰 dès {Math.min(...model.repairs.map((r) => r.price))}€
+              <span className="px-3 py-1 rounded-lg text-xs font-display glass flex items-center gap-1">
+                <DollarSign className="w-3 h-3 text-primary" /> dès {Math.min(...model.repairs.map((r) => r.price))}€
               </span>
-              <span className="px-3 py-1 rounded-lg text-xs font-display glass">
-                ✅ Garantie 1 an
+              <span className="px-3 py-1 rounded-lg text-xs font-display glass flex items-center gap-1">
+                <ShieldCheck className="w-3 h-3 text-primary" /> Garantie 1 an
               </span>
             </div>
           </motion.div>
@@ -105,7 +107,7 @@ const RepairDetail = () => {
           Réparations & tarifs
         </motion.h2>
 
-        <div className="grid gap-4 max-w-3xl">
+        <div className="grid gap-3 sm:gap-4 max-w-3xl">
           {model.repairs.map((repair, i) => (
             <RepairCard key={repair.id} repair={repair} index={i} />
           ))}
@@ -116,7 +118,7 @@ const RepairDetail = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5 }}
-          className="mt-12 p-8 rounded-2xl glass box-glow text-center max-w-3xl"
+          className="mt-12 p-6 sm:p-8 rounded-2xl glass box-glow text-center max-w-3xl"
         >
           <h3 className="text-xl font-display font-bold mb-2">Besoin d'aide ?</h3>
           <p className="text-sm text-muted-foreground mb-4">
@@ -124,9 +126,10 @@ const RepairDetail = () => {
           </p>
           <a
             href="tel:+32000000000"
-            className="inline-flex px-8 py-3 rounded-xl gradient-primary font-display font-semibold text-primary-foreground hover:scale-105 transition-transform"
+            className="inline-flex items-center gap-2 px-8 py-3 rounded-xl gradient-primary font-display font-semibold text-primary-foreground hover:scale-105 transition-transform"
           >
-            📞 Nous contacter
+            <Phone className="w-5 h-5" />
+            Nous contacter
           </a>
         </motion.div>
       </div>
